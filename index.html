@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -290,68 +289,90 @@ function tick(){let d=Math.max(0,target-Date.now());const vals={days:Math.floor(
 tick();setInterval(tick,1000);
 
 /* --- AUDIO: bg.mp3 — unmuted by default --- */
-const bgm=new Audio('bg.mp3');
-bgm.loop=true;
-bgm.volume=.55;
-bgm.muted=false;
-bgm.preload='auto';
 
-let on=true,na=false,L='en';
-const ST={en:['SOUND OFF','SOUND ON','AUDIO UNAVAILABLE'],hi:['ध्वनि बंद','ध्वनि चालू','ऑडियो उपलब्ध नहीं']};
+/* --- CINEMATIC INTRO MUSIC --- */
+const bgm = new Audio('./bg.mp3');
 
-function sUI(){
- const i=na?2:on?1:0;
- sTxt.textContent=ST[L][i];
- sBtn.setAttribute('aria-pressed',String(on));
- sBtn.setAttribute('aria-label',on?'Sound on. Press to turn off cinematic sound':'Sound off. Press to turn on cinematic sound');
+bgm.loop = false;
+bgm.volume = 0.55;
+bgm.preload = 'auto';
+bgm.muted = false;
+
+let on = true, na = false, L = 'en';
+let musicStarted = false;
+
+const ST = {
+  en: ['SOUND OFF', 'SOUND ON', 'AUDIO UNAVAILABLE'],
+  hi: ['ध्वनि बंद', 'ध्वनि चालू', 'ऑडियो उपलब्ध नहीं']
+};
+
+function sUI() {
+  const i = na ? 2 : on ? 1 : 0;
+  sTxt.textContent = ST[L][i];
+  sBtn.setAttribute('aria-pressed', String(on));
+  sBtn.setAttribute(
+    'aria-label',
+    on ? 'Sound on. Press to turn off cinematic sound'
+       : 'Sound off. Press to turn on cinematic sound'
+  );
 }
 
-function setSound(v){
- on=v;
- if(v){
-  na=false;
-  bgm.muted=false;
-  const p=bgm.play();
-  if(p)p.catch(()=>{
-   on=false;
-   sUI();
+function startIntroMusic() {
+  if (musicStarted || !on) return;
+
+  musicStarted = true;
+  bgm.currentTime = 0;
+
+  bgm.play().catch(() => {
+    musicStarted = false;
+    on = false;
+    sUI();
   });
- }else{
-  bgm.pause();
- }
- sUI();
 }
 
-bgm.addEventListener('error',()=>{
- on=false;
- na=true;
- sUI();
+function setSound(value) {
+  on = value;
+
+  if (value) {
+    na = false;
+
+    if (!musicStarted) {
+      startIntroMusic();
+    } else if (bgm.paused && !bgm.ended) {
+      bgm.play().catch(() => {
+        on = false;
+        sUI();
+      });
+    }
+  } else {
+    bgm.pause();
+  }
+
+  sUI();
+}
+
+bgm.addEventListener('error', () => {
+  on = false;
+  na = true;
+  sUI();
 });
 
-sBtn.addEventListener('click',()=>setSound(!on));
+sBtn.addEventListener('click', () => setSound(!on));
 
-/* Attempt autoplay immediately. Browsers may require the visitor's first interaction. */
-bgm.play().catch(()=>{
- on=false;
- sUI();
-});
+/* Start music when loading screen appears */
+startIntroMusic();
 
-/* Resume music on the first user interaction if autoplay was blocked. */
-function startMusicOnInteraction(){
- if(!on){
-  on=true;
-  na=false;
-  bgm.muted=false;
-  bgm.play().then(sUI).catch(()=>{
-   on=false;
-   sUI();
-  });
- }
- document.removeEventListener('pointerdown',startMusicOnInteraction);
- document.removeEventListener('keydown',startMusicOnInteraction);
+/* Autoplay fallback if browser blocks sound */
+function unlockMusic() {
+  if (!musicStarted && on) startIntroMusic();
+
+  document.removeEventListener('pointerdown', unlockMusic);
+  document.removeEventListener('keydown', unlockMusic);
 }
-document.addEventListener('pointerdown',startMusicOnInteraction);
-document.addEventListener('keydown',startMusicOnInteraction);
+
+document.addEventListener('pointerdown', unlockMusic);
+document.addEventListener('keydown', unlockMusic);
+
 sUI();
 
 /* --- menu --- */
