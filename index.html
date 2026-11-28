@@ -1,0 +1,373 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050806">
+<meta name="description" content="Avengers: Doomsday — the multiverse will fall. A cinematic fan-made movie experience.">
+<title>AVENGERS: DOOMSDAY — The Multiverse Will Fall</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@500;700;800&display=swap');
+:root{--bg:#050806;--panel:#0c120e;--green:#78c68a;--green2:#b0f0ad;--white:#f3f4ed;--muted:#a2aaa1;--line:rgba(181,226,185,.18);--red:#d73535;--max:1320px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--white);font-family:Inter,Arial,sans-serif;overflow-x:hidden}body.lock{overflow:hidden}a{color:inherit;text-decoration:none}button{font:inherit;color:inherit}::selection{background:var(--green);color:#071009}
+.noise{position:fixed;inset:0;pointer-events:none;z-index:30;opacity:.045;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E")}
+.progress{position:fixed;top:0;left:0;height:2px;background:var(--green2);width:0;z-index:90;box-shadow:0 0 12px var(--green)}
+header{position:fixed;z-index:80;top:0;left:0;width:100%;height:82px;padding:0 clamp(20px,5vw,76px);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid transparent;transition:.35s}
+header.scrolled{background:rgba(4,8,5,.88);backdrop-filter:blur(18px);border-color:var(--line)}
+.brand{display:flex;align-items:center;gap:12px;font:800 17px 'Barlow Condensed',sans-serif;letter-spacing:.13em}.brand img{width:102px;max-height:38px;object-fit:contain;object-position:left center}
+nav{display:flex;align-items:center;gap:34px}nav a{font-size:10px;letter-spacing:.18em;font-weight:700;color:#d6ddd5;transition:.25s}nav a:hover{color:var(--green2)}
+.nav-cta{border:1px solid rgba(173,232,178,.55);padding:12px 18px;color:var(--green2)!important}
+.menu-btn{display:none;background:none;border:0;width:42px;height:42px;cursor:pointer}.menu-btn span{display:block;width:23px;height:1px;background:white;margin:6px auto;transition:.25s}
+.hero{min-height:100svh;position:relative;display:flex;align-items:flex-end;overflow:hidden;background:#050806}
+.hero-bg{position:absolute;inset:0;background-image:linear-gradient(90deg,rgba(2,5,3,.94) 0%,rgba(2,5,3,.57) 42%,rgba(2,5,3,.06) 100%),linear-gradient(0deg,#050806 0%,transparent 52%,rgba(0,0,0,.18) 100%),url('https://lumiere-a.akamaihd.net/v1/images/pp_avengersdoomsday_marvel_banner_desktop_3c5198a2.jpeg?region=0%2C0%2C2048%2C878&width=1536');background-size:cover;background-position:center;transform:scale(1.06);animation:heroDrift 18s ease-in-out infinite alternate}
+@keyframes heroDrift{to{transform:scale(1.13) translateX(-1.2%)}}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 40%,rgba(104,196,119,.08) 70%,transparent 100%);mix-blend-mode:screen;pointer-events:none}
+.hero-content{position:relative;z-index:2;width:min(var(--max),100%);margin:0 auto;padding:170px 7vw 94px}
+.eyebrow{font-size:10px;font-weight:800;letter-spacing:.32em;color:var(--green2);display:flex;align-items:center;gap:13px}.eyebrow:before{content:"";width:34px;height:1px;background:var(--green)}
+.hero-logo{display:block;width:min(600px,83vw);height:auto;object-fit:contain;object-position:left center;margin:30px 0 20px;filter:drop-shadow(0 12px 38px rgba(0,0,0,.65));animation:rise .95s .15s both}
+@keyframes rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+.hero-tag{font:700 clamp(22px,3vw,36px)/.98 'Barlow Condensed',sans-serif;letter-spacing:.07em;text-transform:uppercase;max-width:540px}
+.hero-copy{max-width:510px;color:#c3cbc2;font-size:13px;line-height:1.85;margin:20px 0 28px}
+.actions{display:flex;gap:12px;flex-wrap:wrap}.btn{min-height:50px;padding:0 22px;display:inline-flex;align-items:center;justify-content:center;gap:12px;font-size:10px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;border:1px solid var(--line);cursor:pointer;transition:transform .25s,background .25s,border .25s}.btn:hover{transform:translateY(-3px)}.btn-primary{background:var(--green2);color:#071009;border-color:var(--green2)}.btn-primary:hover{background:#d2ffd2}.btn-ghost{background:rgba(5,9,6,.28);backdrop-filter:blur(8px)}.btn svg{width:15px;height:15px}
+.hero-bottom{position:absolute;z-index:3;bottom:28px;left:7vw;right:7vw;display:flex;justify-content:space-between;align-items:center;color:#aeb9ad;font-size:9px;letter-spacing:.2em;text-transform:uppercase}.scroll-cue{display:flex;align-items:center;gap:12px}.scroll-cue:before{content:"";height:1px;width:38px;background:var(--green)}
+section{position:relative;padding:120px 7vw}.wrap{width:min(var(--max),100%);margin:auto}.section-top{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:45px}.kicker{font-size:9px;font-weight:800;letter-spacing:.28em;color:var(--green);text-transform:uppercase;margin-bottom:15px}.heading{font:800 clamp(42px,7vw,84px)/.86 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:-.025em;margin:0}.heading em{font-style:normal;color:var(--green2)}.section-note{max-width:320px;color:var(--muted);font-size:12px;line-height:1.8}
+.story{background:linear-gradient(180deg,#050806,#0a100b 55%,#050806);overflow:hidden}.story:before{content:"DOOM";position:absolute;right:-.06em;top:40px;font:900 clamp(180px,35vw,480px)/.8 'Barlow Condensed',sans-serif;color:rgba(119,198,138,.035);pointer-events:none}
+.story-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:8%;align-items:center;position:relative}.story-image{position:relative;min-height:510px;overflow:hidden;border:1px solid var(--line);background:#111}.story-image img{position:absolute;width:100%;height:100%;object-fit:cover;object-position:center;filter:saturate(.75);transition:transform 1s}.story-image:hover img{transform:scale(1.04)}.story-image:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(2,5,3,.65),transparent 60%),linear-gradient(90deg,rgba(0,0,0,.18),transparent)}
+.image-caption{position:absolute;z-index:2;bottom:25px;left:26px;font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:#d9e4d8}
+.story-copy .heading{font-size:clamp(48px,6vw,76px);margin-bottom:26px}.story-copy p{font-size:13px;line-height:2;color:#b8c1b8;max-width:530px}.story-meta{display:flex;gap:32px;margin-top:36px;padding-top:24px;border-top:1px solid var(--line)}.meta strong{display:block;font:700 24px 'Barlow Condensed',sans-serif;color:var(--green2)}.meta span{font-size:8px;letter-spacing:.18em;color:var(--muted);text-transform:uppercase}
+.doom{background:#080d09;overflow:hidden}.doom-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:8%;align-items:center}.doom-art{height:620px;position:relative;overflow:hidden;background:#111;border:1px solid var(--line)}.doom-art img{width:100%;height:100%;object-fit:cover;object-position:center;filter:contrast(1.05) saturate(.75)}.doom-art:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#080d09 0%,transparent 50%),linear-gradient(90deg,rgba(0,0,0,.12),transparent)}
+.doom-number{position:absolute;top:22px;left:22px;z-index:2;font:800 11px 'Barlow Condensed';letter-spacing:.2em;color:var(--green2)}
+.doom-copy .heading{margin-bottom:22px}.doom-copy p{font-size:13px;line-height:2;color:#b7c0b6;max-width:600px}.quote{border-left:2px solid var(--green);padding:4px 0 4px 20px;margin:32px 0;color:#e1e9df;font:600 23px/1.25 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.04em}
+.teams{background:#050806}.team-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.team-card{position:relative;min-height:440px;overflow:hidden;background:#101710;border:1px solid var(--line)}.team-card img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover;filter:grayscale(.35) brightness(.72);transition:transform .8s,filter .8s}.team-card:hover img{transform:scale(1.055);filter:grayscale(0) brightness(.9)}.team-card:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(2,5,3,.96),rgba(2,5,3,.05) 72%)}.team-label{position:absolute;z-index:2;bottom:26px;left:26px;right:22px}.team-label small{font-size:9px;color:var(--green2);letter-spacing:.24em;font-weight:800}.team-label h3{font:800 38px/.95 'Barlow Condensed',sans-serif;text-transform:uppercase;margin:9px 0}.team-label p{font-size:10px;line-height:1.6;color:#bdc7bc;margin:0}
+.cast-strip{padding:80px 7vw;background:#0b120c;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.cast-head{display:flex;align-items:end;justify-content:space-between;margin-bottom:30px}.cast-head .heading{font-size:clamp(36px,5vw,60px)}.cast-track{display:flex;gap:10px;overflow-x:auto;padding-bottom:16px;scrollbar-color:#45664b transparent;scrollbar-width:thin}.cast-chip{flex:0 0 auto;border:1px solid var(--line);padding:15px 20px;min-width:175px;background:rgba(255,255,255,.02)}.cast-chip b{display:block;font:700 20px 'Barlow Condensed',sans-serif;text-transform:uppercase}.cast-chip span{display:block;color:var(--muted);font-size:9px;margin-top:5px}
+.trailer{background:#050806}.trailer-frame{position:relative;aspect-ratio:16/9;max-height:680px;background:#0a100b;border:1px solid var(--line);overflow:hidden}.trailer-frame iframe{width:100%;height:100%;border:0}.trailer-overlay{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(0deg,rgba(0,0,0,.5),rgba(0,0,0,.1)),url('https://lumiere-a.akamaihd.net/v1/images/g_disneymovies_avengers_doomsday_12_917b0588.jpeg?region=0%2C0%2C1300%2C730') center/cover;transition:opacity .4s}.trailer-overlay.hidden{opacity:0;pointer-events:none}.play{width:76px;height:76px;border-radius:50%;border:1px solid rgba(255,255,255,.7);background:rgba(3,8,4,.45);backdrop-filter:blur(8px);display:grid;place-items:center;cursor:pointer;transition:.25s}.play:hover{transform:scale(1.08);background:var(--green2)}.play svg{width:24px;height:24px;fill:white}.play:hover svg{fill:#061008}
+.release{background:linear-gradient(120deg,#0a120b,#101c12 55%,#070b08);text-align:center;overflow:hidden}.release:before,.release:after{content:"";position:absolute;width:480px;height:480px;border:1px solid rgba(145,218,150,.13);border-radius:50%;left:50%;top:50%;transform:translate(-50%,-50%);box-shadow:0 0 0 45px rgba(145,218,150,.025),0 0 0 90px rgba(145,218,150,.02)}.release:after{width:700px;height:700px;box-shadow:none}.release .wrap{position:relative;z-index:2}.release .heading{font-size:clamp(54px,9vw,112px)}.date{font:900 clamp(58px,11vw,140px)/.85 'Barlow Condensed',sans-serif;color:var(--green2);letter-spacing:-.04em;margin:32px 0 12px;text-shadow:0 0 55px rgba(120,198,138,.2)}.date-sub{font-size:10px;letter-spacing:.35em;color:#d5dfd4;text-transform:uppercase}.countdown{display:flex;justify-content:center;gap:clamp(18px,5vw,64px);margin:48px 0 42px}.countdown div{min-width:62px}.countdown strong{display:block;font:700 clamp(32px,5vw,54px) 'Barlow Condensed',sans-serif}.countdown span{font-size:8px;letter-spacing:.2em;color:var(--muted)}
+footer{padding:36px 7vw;background:#030503;border-top:1px solid var(--line)}.footer-inner{width:min(var(--max),100%);margin:auto;display:flex;justify-content:space-between;gap:24px;align-items:center}.footer-logo{width:130px;opacity:.75}.footer-copy{font-size:9px;color:#7f897f;line-height:1.8;text-align:right}
+.reveal{opacity:0;transform:translateY(32px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}.reveal.visible{opacity:1;transform:translateY(0)}
+@media(max-width:900px){nav{gap:18px}.story-grid,.doom-grid{grid-template-columns:1fr;gap:42px}.story-image{min-height:420px;order:2}.doom-art{height:520px;max-width:580px}.team-card{min-height:360px}.section-top{align-items:flex-start;flex-direction:column}.section-note{max-width:520px}}
+@media(max-width:650px){header{height:68px;padding:0 20px}.brand img{width:84px}nav{display:none;position:absolute;top:68px;left:0;right:0;padding:26px 22px 30px;background:rgba(3,7,4,.97);border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start;gap:24px}nav.open{display:flex}.menu-btn{display:block}.hero-content{padding:145px 23px 100px}.hero-bg{background-position:61% center;opacity:.9}.hero-copy{font-size:12px}.hero-bottom{left:23px;right:23px;bottom:22px;font-size:8px}section{padding:82px 23px}.story-image{min-height:350px}.doom-art{height:430px}.team-grid{grid-template-columns:1fr;gap:12px}.team-card{min-height:430px}.cast-strip{padding:65px 23px}.cast-head{display:block}.cast-head .section-note{margin-top:12px}.trailer-frame{aspect-ratio:4/3}.countdown{gap:13px}.countdown div{min-width:55px}.release:before{width:310px;height:310px}.release:after{width:470px;height:470px}.footer-inner{align-items:flex-start;flex-direction:column}.footer-copy{text-align:left}.hero-tag{max-width:350px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+
+#intro{position:fixed;inset:0;z-index:1000;background:#000;overflow:hidden;transition:opacity 1.5s ease,transform 1.9s cubic-bezier(.6,0,.2,1),visibility 1.5s}
+#intro.out{opacity:0;visibility:hidden;transform:scale(1.5)}
+#intro>*{position:absolute;inset:0}
+#iCv{animation:iIn 3s 1.2s both}@keyframes iIn{from{opacity:0}}
+.i-glow{background:radial-gradient(ellipse 45% 32% at 50% 60%,rgba(70,210,110,.6),transparent 70%);opacity:0;transform:scale(.2);transition:opacity 4s,transform 7s ease-out}
+.s2 .i-glow{opacity:.85;transform:scale(1.1)}
+.i-metal{opacity:0;transition:opacity 4s;background:repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 1px,transparent 1px 4px),linear-gradient(180deg,#070b08,#1b231d 50%,#060906);-webkit-mask:radial-gradient(ellipse 70% 55% at 50% 55%,#000 10%,transparent 75%);mask:radial-gradient(ellipse 70% 55% at 50% 55%,#000 10%,transparent 75%)}
+.s2 .i-metal{opacity:.7}
+.i-sweep{opacity:0;overflow:hidden}.i-sweep:before{content:"";position:absolute;top:-20%;bottom:-20%;width:18%;left:-30%;background:linear-gradient(90deg,transparent,rgba(150,255,175,.35),transparent);transform:skewX(-20deg)}
+.s2 .i-sweep{opacity:1}.s2 .i-sweep:before{animation:swp 2.6s ease-in-out infinite}@keyframes swp{to{left:130%}}
+.i-rays{opacity:0;background:repeating-conic-gradient(from 0deg at 50% 52%,rgba(110,255,150,.16) 0 2deg,transparent 2deg 9deg);-webkit-mask:radial-gradient(circle at 50% 52%,#000,transparent 70%);mask:radial-gradient(circle at 50% 52%,#000,transparent 70%);transition:opacity 1.5s}
+.s4 .i-rays{opacity:1;animation:spin 40s linear infinite}@keyframes spin{to{transform:rotate(30deg)}}
+.i-fog{opacity:0;background:radial-gradient(ellipse 60% 25% at 30% 70%,rgba(80,190,110,.18),transparent),radial-gradient(ellipse 50% 22% at 72% 62%,rgba(80,190,110,.14),transparent);transition:opacity 2s}
+.s4 .i-fog{opacity:1;animation:fog 14s ease-in-out infinite alternate}@keyframes fog{to{transform:translateX(5%)}}
+.i-stage{display:grid;place-items:center;text-align:center}
+.i-brand{position:absolute;font:700 clamp(20px,4vw,40px) 'Barlow Condensed',sans-serif;letter-spacing:.5em;text-indent:.5em;color:#d9e2d8;opacity:0;transition:opacity 1.6s;text-shadow:0 0 24px rgba(110,255,150,.35)}
+.i-brand img{width:min(60vw,300px)}.s3 .i-brand{opacity:1}.s4 .i-brand{opacity:0;transition:none}
+.i-logo{width:min(84vw,760px);opacity:0;transform:scale(1.3);filter:blur(16px) drop-shadow(0 0 40px rgba(90,230,125,.6));transition:opacity 1.3s cubic-bezier(.2,.8,.2,1),transform 6s cubic-bezier(.1,.7,.2,1),filter 1.6s}
+.s4 .i-logo{opacity:1;transform:scale(1);filter:blur(0) drop-shadow(0 0 40px rgba(90,230,125,.6))}
+.s5 .i-logo{opacity:0;transform:scale(2.6);transition:opacity 1.6s ease-in,transform 2.2s ease-in}
+.i-fb{position:absolute;display:none;font:900 clamp(36px,9vw,92px) 'Barlow Condensed',sans-serif;letter-spacing:.06em}
+.i-dip{background:#000;opacity:0}.dip .i-dip{opacity:1}
+.shake .i-stage{animation:shk .7s}@keyframes shk{0%,100%{transform:none}10%{transform:translate(-9px,5px)}25%{transform:translate(8px,-6px)}40%{transform:translate(-6px,-4px)}60%{transform:translate(4px,5px)}80%{transform:translate(-2px,1px)}}
+.i-ui{position:fixed;z-index:1100;bottom:20px;display:flex;align-items:center;gap:10px;min-height:44px;padding:0 16px;background:rgba(3,8,5,.55);border:1px solid var(--line);font:800 10px Inter,sans-serif;letter-spacing:.18em;cursor:pointer;color:var(--white)}
+.i-ui:hover,.i-ui:focus-visible{border-color:var(--green2);color:var(--green2);outline:none}
+#skipIntro{right:20px}#soundBtn{left:20px}.i-ui svg{width:18px;height:18px}
+#soundBtn .off-ic{display:none}#soundBtn[aria-pressed=false] .on-ic{display:none}#soundBtn[aria-pressed=false] .off-ic{display:block}
+.lock header{opacity:0;pointer-events:none}.lock .hero-content>*{opacity:0}
+.ready .hero-content>*{animation:rise 1s both}.ready .hero-content>:nth-child(2){animation-delay:.2s}.ready .hero-content>:nth-child(3){animation-delay:.4s}.ready .hero-content>:nth-child(4){animation-delay:.55s}.ready .hero-content>:nth-child(5){animation-delay:.7s}
+.ready .hero-bg{animation:heroIn 2.4s cubic-bezier(.2,.7,.2,1) both,heroDrift 24s 2.4s ease-in-out infinite alternate}@keyframes heroIn{from{filter:brightness(.2) saturate(1.6);transform:scale(1.25)}}
+@media(max-width:650px){.i-ui{bottom:14px;padding:0 12px}#skipIntro{right:14px}#soundBtn{left:14px}}
+@media(prefers-reduced-motion:reduce){#intro{display:none}}
+
+.i-ui[hidden]{display:none}
+html{scrollbar-color:#45664b #050806}:focus-visible{outline:2px solid var(--green2);outline-offset:3px}
+header{z-index:130}.hr{display:flex;align-items:center;gap:14px}
+.lang{display:flex;border:1px solid var(--line)}.lang button{background:none;border:0;min-width:42px;height:38px;font:800 11px Inter,sans-serif;letter-spacing:.12em;color:var(--muted);cursor:pointer}.lang button[aria-pressed=true]{background:var(--green);color:#071009}
+.pill{border:1px solid rgba(173,232,178,.55);color:var(--green2);padding:11px 16px;font:800 10px Inter,sans-serif;letter-spacing:.2em}
+.mbtn{display:flex;align-items:center;gap:12px;height:38px;padding:0 4px 0 14px;background:none;border:0;cursor:pointer;font:800 10px Inter,sans-serif;letter-spacing:.2em;position:relative;width:96px}
+.mbtn i{position:absolute;right:6px;width:24px;height:2px;background:#fff;transition:transform .4s,top .4s}.mbtn i:nth-of-type(1){top:12px}.mbtn i:nth-of-type(2){top:22px}
+.mbtn[aria-expanded=true] i:nth-of-type(1){top:17px;transform:rotate(45deg)}.mbtn[aria-expanded=true] i:nth-of-type(2){top:17px;transform:rotate(-45deg)}
+.menu{position:fixed;inset:0;z-index:120;display:flex;flex-direction:column;justify-content:center;gap:40px;padding:110px 7vw 60px;visibility:hidden;clip-path:circle(0 at calc(100% - 60px) 40px);transition:clip-path .9s cubic-bezier(.7,0,.2,1),visibility .9s;background:radial-gradient(ellipse 60% 50% at 85% 90%,rgba(70,200,110,.22),transparent),#030603;overflow-y:auto}
+.menu.open{visibility:visible;clip-path:circle(150% at calc(100% - 60px) 40px)}body.menu-open{overflow:hidden}
+.menu-links{display:flex;flex-direction:column}.menu-links a{font:800 clamp(38px,8vw,92px)/1.02 'Barlow Condensed',sans-serif;letter-spacing:.03em;border-bottom:1px solid var(--line);padding:6px 0;opacity:0;transform:translateY(30px);transition:color .3s,padding .3s,opacity .6s,transform .6s}
+.menu.open .menu-links a{opacity:1;transform:none}.menu.open a:nth-child(2){transition-delay:0s,0s,.25s,.25s}.menu.open a:nth-child(3){transition-delay:0s,0s,.32s,.32s}.menu.open a:nth-child(4){transition-delay:0s,0s,.39s,.39s}.menu.open a:nth-child(5){transition-delay:0s,0s,.46s,.46s}.menu.open a:nth-child(6){transition-delay:0s,0s,.53s,.53s}.menu.open a:nth-child(7){transition-delay:0s,0s,.6s,.6s}
+.menu-links a:hover,.menu-links a:focus-visible{color:var(--green2);padding-left:18px}
+.menu-side{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}.menu-count{font:900 clamp(30px,6vw,64px) 'Barlow Condensed',sans-serif;color:var(--green2)}.menu-note{font-size:10px;letter-spacing:.2em;color:var(--muted)}
+.release .countdown{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(8px,2vw,22px);max-width:960px;margin:44px auto}
+.release .countdown>div{padding:clamp(18px,3.5vw,40px) 6px;background:linear-gradient(180deg,rgba(120,198,138,.1),rgba(0,0,0,.3));border:1px solid var(--line);border-top:2px solid var(--green2)}
+.release .countdown strong{display:block;font:900 clamp(40px,9vw,120px)/.9 'Barlow Condensed',sans-serif;font-variant-numeric:tabular-nums;color:var(--white);text-shadow:0 0 36px rgba(110,230,140,.35)}
+.release .countdown span{display:block;margin-top:12px;font-size:clamp(8px,1.4vw,11px);letter-spacing:.3em;color:var(--green2)}
+.release .countdown>div:last-child strong{animation:tk 1s steps(1) infinite}@keyframes tk{50%{color:var(--green2)}}
+.btn-primary{box-shadow:0 0 34px rgba(120,198,138,.28)}.team-card:hover{border-color:var(--green2);box-shadow:0 0 40px rgba(120,198,138,.15)}.cast-chip:hover{border-color:var(--green2)}
+html[lang=hi] *{font-family:'Noto Sans Devanagari',sans-serif!important;letter-spacing:0!important;text-transform:none!important}html[lang=hi] .heading{line-height:1.1!important}
+@media(max-width:650px){.pill{display:none}.hr{gap:6px}.mbtn{width:84px}.menu{padding-top:96px}}
+</style>
+<noscript><style>#intro,.i-ui{display:none}body.lock{overflow:auto}.lock header{opacity:1;pointer-events:auto}.lock .hero-content>*{opacity:1}</style></noscript>
+</head>
+<body class="lock">
+<div id="intro" aria-hidden="true">
+  <canvas id="iCv"></canvas><div class="i-glow"></div><div class="i-metal"></div><div class="i-sweep"></div><div class="i-fog"></div><div class="i-rays"></div>
+  <div class="i-stage"><div class="i-brand" id="iBrand">MARVEL STUDIOS</div>
+   <img class="i-logo" id="iLogo" src="https://lumiere-a.akamaihd.net/v1/images/pp_avengersdoomsday_marvel_logo-1000_bc74dca5.png?region=0%2C0%2C1000%2C403" alt="">
+   <div class="i-fb" id="iFb">AVENGERS: DOOMSDAY</div></div>
+  <div class="i-dip"></div>
+</div>
+<button class="i-ui" id="skipIntro" type="button">SKIP INTRO <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14l9-7zM16 5v14" fill="currentColor" stroke="currentColor" stroke-width="2"/></svg></button>
+<button class="i-ui" id="soundBtn" type="button" aria-pressed="true" aria-label="Sound on. Press to turn off cinematic sound"><svg class="on-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9zM16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><svg class="off-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9zM17 9l5 6M22 9l-5 6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span id="soundTxt">SOUND ON</span></button>
+<div class="progress" id="progress"></div><div class="noise"></div>
+<header id="header">
+  <a class="brand" href="#home" aria-label="Avengers Doomsday home">
+    <img src="https://lumiere-a.akamaihd.net/v1/images/pp_avengersdoomsday_marvel_logo-1000_bc74dca5.png?region=0%2C0%2C1000%2C403" alt="Avengers Doomsday logo">
+  </a>
+  <div class="hr"><div class="lang" role="group" aria-label="Language"><button type="button" data-l="en" aria-pressed="true">EN</button><button type="button" data-l="hi" aria-pressed="false">हिं</button></div>
+  <a class="pill" href="#release">18 · 12 · 2026</a>
+  <button class="mbtn" id="mbtn" type="button" aria-expanded="false" aria-controls="menu"><span class="mlabel">MENU</span><i></i><i></i></button></div>
+</header>
+
+<div id="menu" class="menu" role="dialog" aria-modal="true" aria-label="Site menu" aria-hidden="true">
+ <div class="menu-links"><a href="#home">HOME</a><a href="#story">THE STORY</a><a href="#doom">DOCTOR DOOM</a><a href="#teams">THE UNIVERSES</a><a href="#cast">THE CAST</a><a href="#trailer">TRAILER</a><a href="#release">COUNTDOWN</a></div>
+ <div class="menu-side"><div class="menu-count" id="menuCount"></div><div class="menu-note">ONLY IN THEATRES · DECEMBER 18, 2026</div></div>
+</div>
+<main>
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="eyebrow">MARVEL STUDIOS PRESENTS &nbsp; / &nbsp; THE MULTIVERSE SAGA</div>
+    <img class="hero-logo" src="https://lumiere-a.akamaihd.net/v1/images/pp_avengersdoomsday_marvel_logo-1000_bc74dca5.png?region=0%2C0%2C1000%2C403" alt="Avengers Doomsday official title logo">
+    <div class="hero-tag">THE MULTIVERSE WILL FALL.</div>
+    <p class="hero-copy">Beloved heroes from three distinct universes are set on a deadly collision course — facing an existential threat unlike anything they've ever encountered.</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="#trailer">WATCH THE TRAILER <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></a>
+      <a class="btn btn-ghost" href="#story">EXPLORE THE FILM <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+    </div>
+  </div>
+  <div class="hero-bottom"><span>ONLY IN THEATRES · DECEMBER 18, 2026</span><span class="scroll-cue">SCROLL TO ENTER</span></div>
+</section>
+
+<section class="story" id="story">
+ <div class="wrap story-grid">
+  <div class="story-image reveal">
+   <img src="doom.jpg" alt="Heroes gathered in the Fantastic Four headquarters">
+   <div class="image-caption">THREE UNIVERSES. ONE COLLISION COURSE.</div>
+  </div>
+  <div class="story-copy reveal">
+   <div class="kicker">01 / THE STORY</div>
+   <h2 class="heading">A NEW<br><em>AGE OF</em><br>AVENGERS.</h2>
+   <p>Universes collide as the Multiverse Saga enters its final chapter. The Avengers, the Fantastic Four and the X-Men are drawn into a crisis that reaches far beyond one world.</p>
+   <p>The details remain shrouded in mystery. The stakes could not be higher.</p>
+   <div class="story-meta"><div class="meta"><strong>05</strong><span>Fifth Avengers film</span></div><div class="meta"><strong>03</strong><span>Distinct universes</span></div><div class="meta"><strong>01</strong><span>Existential threat</span></div></div>
+  </div>
+ </div>
+</section>
+
+<section class="doom" id="doom">
+ <div class="wrap doom-grid">
+  <div class="doom-art reveal">
+   <div class="doom-number">02 / THE ADVERSARY</div>
+   <img src="doom.jpg" alt="Doctor Doom in Avengers Doomsday">
+  </div>
+  <div class="doom-copy reveal">
+   <div class="kicker">VICTOR VON DOOM</div>
+   <h2 class="heading">THE WORLD<br>WILL KNOW<br><em>HIS NAME.</em></h2>
+   <p>Robert Downey Jr. returns to the Marvel Cinematic Universe in a brand-new role: Victor von Doom. A legendary Marvel figure steps into the centre of an unprecedented cinematic event.</p>
+   
+  </div>
+ </div>
+</section>
+
+<section class="teams" id="teams">
+ <div class="wrap">
+  <div class="section-top reveal">
+   <div><div class="kicker">03 / THE WORLDS COLLIDE</div><h2 class="heading">THREE SIDES.<br><em>ONE WAR.</em></h2></div>
+   <p class="section-note">Different legacies. Different realities. One gathering that changes everything.</p>
+  </div>
+  <div class="team-grid">
+   <article class="team-card reveal">
+    <img src="https://lumiere-a.akamaihd.net/v1/images/g_disneymovies_avengers_doomsday_1_9269927f.jpeg?region=0%2C0%2C1300%2C730" alt="Avengers and Fantastic Four characters">
+    <div class="team-label"><small>EARTH'S MIGHTIEST HEROES</small><h3>THE AVENGERS</h3><p>The heroes who have stood between Earth and extinction.</p></div>
+   </article>
+   <article class="team-card reveal">
+    <img src="fn4.jpg" alt="Fantastic Four characters">
+    <div class="team-label"><small>MARVEL'S FIRST FAMILY</small><h3>FANTASTIC FOUR</h3><p>A family of explorers pulled into a universe-shaking conflict.</p></div>
+   </article>
+   <article class="team-card reveal">
+    <img src="xmen.jpg" alt="Marvel heroes assembled">
+    <div class="team-label"><small>THE MUTANT LEGACY</small><h3>THE X-MEN</h3><p>Legendary mutant heroes return to the centre of the story.</p></div>
+   </article>
+  </div>
+ </div>
+</section>
+
+<section class="cast-strip" id="cast">
+ <div class="wrap">
+  <div class="cast-head reveal"><div><div class="kicker">04 / THE ENSEMBLE</div><h2 class="heading">A CAST <em>FOR THE AGES.</em></h2></div><p class="section-note">A multiverse event calls for extraordinary company.</p></div>
+  <div class="cast-track reveal" aria-label="Featured cast">
+   <div class="cast-chip"><b>Robert Downey Jr.</b><span>Victor von Doom</span></div>
+   <div class="cast-chip"><b>Chris Evans</b><span>Steve Rogers</span></div>
+   <div class="cast-chip"><b>Chris Hemsworth</b><span>Thor</span></div>
+   <div class="cast-chip"><b>Pedro Pascal</b><span>Reed Richards</span></div>
+   <div class="cast-chip"><b>Vanessa Kirby</b><span>Sue Storm</span></div>
+   <div class="cast-chip"><b>Anthony Mackie</b><span>Sam Wilson</span></div>
+   <div class="cast-chip"><b>Florence Pugh</b><span>Yelena Belova</span></div>
+   <div class="cast-chip"><b>Patrick Stewart</b><span>Professor X</span></div>
+   <div class="cast-chip"><b>Ian McKellen</b><span>Magneto</span></div>
+   <div class="cast-chip"><b>Channing Tatum</b><span>Gambit</span></div>
+   <div class="cast-chip"><b>Tom Hiddleston</b><span>Loki</span></div>
+  </div>
+ </div>
+</section>
+
+<section class="trailer" id="trailer">
+ <div class="wrap">
+  <div class="section-top reveal"><div><div class="kicker">05 / THE FIRST LOOK</div><h2 class="heading">WITNESS THE<br><em>COLLISION.</em></h2></div><p class="section-note">The official trailer. Turn up the volume and step into the multiverse.</p></div>
+  <div class="trailer-frame reveal">
+   <iframe id="trailerFrame" title="Avengers Doomsday official trailer" data-src="https://www.youtube.com/embed/WwXD5OTlyHg?autoplay=1&rel=0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+   <div class="trailer-overlay" id="trailerOverlay"><button class="play" id="playTrailer" aria-label="Play official trailer"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button></div>
+  </div>
+ </div>
+</section>
+
+<section class="release" id="release">
+ <div class="wrap reveal">
+  <div class="kicker">THE COUNTDOWN BEGINS</div>
+  <h2 class="heading">DOOMSDAY<br><em>ARRIVES.</em></h2>
+  <div class="date">18.12.26</div>
+  <div class="date-sub">ONLY IN THEATRES · DECEMBER 18, 2026</div>
+  <div class="countdown" id="countdown">
+   <div><strong id="days">000</strong><span>DAYS</span></div>
+   <div><strong id="hours">00</strong><span>HOURS</span></div>
+   <div><strong id="minutes">00</strong><span>MINUTES</span></div>
+   <div><strong id="seconds">00</strong><span>SECONDS</span></div>
+  </div>
+  <a class="btn btn-primary" href="https://movies.disney.com/avengers-doomsday" target="_blank" rel="noopener">OFFICIAL FILM DETAILS <svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+ </div>
+</section>
+</main>
+<footer><div class="footer-inner">
+ <img class="footer-logo" src="https://lumiere-a.akamaihd.net/v1/images/pp_avengersdoomsday_marvel_logo-1000_bc74dca5.png?region=0%2C0%2C1000%2C403" alt="Avengers Doomsday">
+ <div class="footer-copy">FAN-MADE CINEMATIC WEBSITE CONCEPT · NOT AN OFFICIAL MARVEL STUDIOS WEBSITE<br><b>
+   Made By Sambhav With The Power Of Doom</b><br>Marvel, Avengers and all related characters and imagery belong to their respective rights holders.<br>Official film information: <a href="https://movies.disney.com/avengers-doomsday" target="_blank" rel="noopener">Disney Movies</a>.</div>
+</div></footer>
+
+<script>
+const body=document.body,intro=document.getElementById('intro'),skipBtn=document.getElementById('skipIntro'),sBtn=document.getElementById('soundBtn'),sTxt=document.getElementById('soundTxt');
+const MARVEL_LOGO=''; /* paste your authorised Marvel Studios logo URL here; text is shown until then */
+if(MARVEL_LOGO)document.getElementById('iBrand').innerHTML='<img src="'+MARVEL_LOGO+'" alt="">';
+const iLogo=document.getElementById('iLogo');iLogo.addEventListener('error',()=>{iLogo.style.display='none';document.getElementById('iFb').style.display='block'});
+let done=false,timers=[],raf;
+const cv=document.getElementById('iCv'),cx=cv.getContext('2d');let W,H,P=[];
+function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight}rs();addEventListener('resize',rs);
+for(let i=0;i<(innerWidth<700?40:80);i++)P.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.6+.4,v:Math.random()*.25+.05,a:Math.random()});
+function draw(){cx.clearRect(0,0,W,H);const g=intro.classList.contains('s2');for(const p of P){p.y-=p.v;p.x+=Math.sin(p.y/60+p.a*6)*.15;if(p.y<0){p.y=H;p.x=Math.random()*W}cx.fillStyle=g?'rgba(140,240,160,'+(.25+p.a*.5)+')':'rgba(200,220,200,'+(.15+p.a*.35)+')';cx.fillRect(p.x,p.y,p.r,p.r)}raf=requestAnimationFrame(draw)}
+const at=(ms,fn)=>timers.push(setTimeout(fn,ms)),cls=(ms,c)=>at(ms,()=>intro.classList.add(c));
+function finish(){if(done)return;done=true;timers.forEach(t=>{clearTimeout(t);clearInterval(t)});cancelAnimationFrame(raf);intro.classList.add('out');body.classList.remove('lock');body.classList.add('ready');skipBtn.hidden=true;scrollTo(0,0);setTimeout(()=>intro.remove(),2200)}
+skipBtn.addEventListener('click',finish);addEventListener('keydown',e=>{if(e.key==='Escape')finish()});
+if(matchMedia('(prefers-reduced-motion:reduce)').matches){finish()}else{
+ draw();cls(3000,'s2');cls(9500,'s3');at(12300,()=>intro.classList.add('dip'));
+ at(12800,()=>{intro.classList.remove('dip');intro.classList.add('s4','shake')});
+ cls(19000,'s5');at(20500,finish);at(26000,finish)}
+document.querySelectorAll('img').forEach(i=>{
+  i.addEventListener('error',()=>{
+    console.error('Image failed to load:',i.getAttribute('src'));
+    i.style.visibility='visible';
+    i.style.background='#18231a';
+    i.alt='Image not found: '+i.getAttribute('src');
+  });
+});
+const hc=document.querySelector('.hero-content');addEventListener('scroll',()=>{if(scrollY<innerHeight)hc.style.transform='translate3d(0,'+scrollY*.12+'px,0)'},{passive:true});
+const header=document.getElementById('header'),progress=document.getElementById('progress');
+function onScroll(){const max=document.documentElement.scrollHeight-innerHeight;progress.style.width=(max>0?scrollY/max*100:0)+'%';header.classList.toggle('scrolled',scrollY>30)}
+window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+const play=document.getElementById('playTrailer'),overlay=document.getElementById('trailerOverlay'),frame=document.getElementById('trailerFrame');
+play.addEventListener('click',()=>{frame.src=frame.dataset.src;overlay.classList.add('hidden')});
+const target=new Date('2026-12-18T00:00:00+05:30').getTime();
+function tick(){let d=Math.max(0,target-Date.now());const vals={days:Math.floor(d/86400000),hours:Math.floor(d%86400000/3600000),minutes:Math.floor(d%3600000/60000),seconds:Math.floor(d%60000/1000)};Object.entries(vals).forEach(([k,v])=>document.getElementById(k).textContent=String(v).padStart(k==='days'?3:2,'0'));if(d===0)document.getElementById('countdown').innerHTML='<div><strong>NOW</strong><span>IN THEATRES</span></div>'}
+tick();setInterval(tick,1000);
+
+/* --- AUDIO: bg.mp3 — unmuted by default --- */
+const bgm=new Audio('bg.mp3');
+bgm.loop=true;
+bgm.volume=.55;
+bgm.muted=false;
+bgm.preload='auto';
+
+let on=true,na=false,L='en';
+const ST={en:['SOUND OFF','SOUND ON','AUDIO UNAVAILABLE'],hi:['ध्वनि बंद','ध्वनि चालू','ऑडियो उपलब्ध नहीं']};
+
+function sUI(){
+ const i=na?2:on?1:0;
+ sTxt.textContent=ST[L][i];
+ sBtn.setAttribute('aria-pressed',String(on));
+ sBtn.setAttribute('aria-label',on?'Sound on. Press to turn off cinematic sound':'Sound off. Press to turn on cinematic sound');
+}
+
+function setSound(v){
+ on=v;
+ if(v){
+  na=false;
+  bgm.muted=false;
+  const p=bgm.play();
+  if(p)p.catch(()=>{
+   on=false;
+   sUI();
+  });
+ }else{
+  bgm.pause();
+ }
+ sUI();
+}
+
+bgm.addEventListener('error',()=>{
+ on=false;
+ na=true;
+ sUI();
+});
+
+sBtn.addEventListener('click',()=>setSound(!on));
+
+/* Attempt autoplay immediately. Browsers may require the visitor's first interaction. */
+bgm.play().catch(()=>{
+ on=false;
+ sUI();
+});
+
+/* Resume music on the first user interaction if autoplay was blocked. */
+function startMusicOnInteraction(){
+ if(!on){
+  on=true;
+  na=false;
+  bgm.muted=false;
+  bgm.play().then(sUI).catch(()=>{
+   on=false;
+   sUI();
+  });
+ }
+ document.removeEventListener('pointerdown',startMusicOnInteraction);
+ document.removeEventListener('keydown',startMusicOnInteraction);
+}
+document.addEventListener('pointerdown',startMusicOnInteraction);
+document.addEventListener('keydown',startMusicOnInteraction);
+sUI();
+
+/* --- menu --- */
+const mb=document.getElementById('mbtn'),menu=document.getElementById('menu');
+function mOpen(o){menu.classList.toggle('open',o);menu.setAttribute('aria-hidden',!o);mb.setAttribute('aria-expanded',o);body.classList.toggle('menu-open',o);if(o)menu.querySelector('a').focus();else mb.focus()}
+mb.addEventListener('click',()=>mOpen(!menu.classList.contains('open')));menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>mOpen(false)));
+addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.classList.contains('open'))mOpen(false)});
+
+/* --- language --- */
+const HI={'MARVEL STUDIOS PRESENTS / THE MULTIVERSE SAGA':'मार्वल स्टूडियोज़ प्रस्तुत करता है / द मल्टीवर्स सागा','THE MULTIVERSE WILL FALL.':'मल्टीवर्स बिखर जाएगा।',"Beloved heroes from three distinct universes are set on a deadly collision course — facing an existential threat unlike anything they've ever encountered.":'तीन अलग ब्रह्मांडों के चहेते नायक एक घातक टकराव की ओर बढ़ रहे हैं — एक ऐसे अस्तित्व-संकट का सामना करने, जैसा उन्होंने पहले कभी नहीं देखा।','WATCH THE TRAILER':'ट्रेलर देखें','EXPLORE THE FILM':'फ़िल्म को जानें','ONLY IN THEATRES · DECEMBER 18, 2026':'सिर्फ़ सिनेमाघरों में · 18 दिसंबर 2026','SCROLL TO ENTER':'नीचे स्क्रॉल करें','01 / THE STORY':'01 / कहानी','A NEW AGE OF AVENGERS.':'एवेंजर्स का<br><em>नया युग।</em>','Universes collide as the Multiverse Saga enters its final chapter. The Avengers, the Fantastic Four and the X-Men are drawn into a crisis that reaches far beyond one world.':'मल्टीवर्स सागा के अंतिम अध्याय में ब्रह्मांड आपस में टकराते हैं। एवेंजर्स, फैंटास्टिक फ़ोर और एक्स-मेन एक ऐसे संकट में खिंच जाते हैं जो किसी एक दुनिया से कहीं आगे तक फैला है।','The details remain shrouded in mystery. The stakes could not be higher.':'ब्योरे अभी रहस्य में हैं। दाँव इससे ऊँचे नहीं हो सकते।','Fifth Avengers film':'पाँचवीं एवेंजर्स फ़िल्म','Distinct universes':'अलग-अलग ब्रह्मांड','Existential threat':'अस्तित्व का संकट','THREE UNIVERSES. ONE COLLISION COURSE.':'तीन ब्रह्मांड। एक टकराव।','02 / THE ADVERSARY':'02 / प्रतिद्वंद्वी','VICTOR VON DOOM':'विक्टर वॉन डूम','THE WORLD WILL KNOW HIS NAME.':'दुनिया<br><em>उसका नाम जानेगी।</em>','Robert Downey Jr. returns to the Marvel Cinematic Universe in a brand-new role: Victor von Doom. A legendary Marvel figure steps into the centre of an unprecedented cinematic event.':'रॉबर्ट डाउनी जूनियर एक बिल्कुल नई भूमिका — विक्टर वॉन डूम — में मार्वल सिनेमैटिक यूनिवर्स में लौटते हैं। मार्वल का एक महान किरदार एक अभूतपूर्व सिनेमाई आयोजन के केंद्र में आ खड़ा होता है।','03 / THE WORLDS COLLIDE':'03 / दुनियाएँ टकराती हैं','THREE SIDES. ONE WAR.':'तीन पक्ष।<br><em>एक युद्ध।</em>','Different legacies. Different realities. One gathering that changes everything.':'अलग विरासतें। अलग हक़ीक़तें। एक जमावड़ा जो सब कुछ बदल देता है।',"EARTH'S MIGHTIEST HEROES":'धरती के सबसे शक्तिशाली नायक',"MARVEL'S FIRST FAMILY":'मार्वल का पहला परिवार','THE MUTANT LEGACY':'म्यूटेंट विरासत','THE AVENGERS':'द एवेंजर्स','FANTASTIC FOUR':'फैंटास्टिक फ़ोर','THE X-MEN':'द एक्स-मेन','The heroes who have stood between Earth and extinction.':'वे नायक जो धरती और विनाश के बीच दीवार बनकर खड़े रहे।','A family of explorers pulled into a universe-shaking conflict.':'खोजियों का एक परिवार, जो ब्रह्मांड हिला देने वाले संघर्ष में खिंच आया।','Legendary mutant heroes return to the centre of the story.':'महान म्यूटेंट नायक कहानी के केंद्र में लौटते हैं।','04 / THE ENSEMBLE':'04 / कलाकार','A CAST FOR THE AGES.':'यादगार<br><em>कलाकारों की टोली।</em>','A multiverse event calls for extraordinary company.':'मल्टीवर्स जैसे आयोजन के लिए असाधारण साथी चाहिए।','05 / THE FIRST LOOK':'05 / पहली झलक','WITNESS THE COLLISION.':'टकराव के<br><em>गवाह बनिए।</em>','The official trailer. Turn up the volume and step into the multiverse.':'आधिकारिक ट्रेलर। आवाज़ बढ़ाइए और मल्टीवर्स में कदम रखिए।','THE COUNTDOWN BEGINS':'उलटी गिनती शुरू','DOOMSDAY ARRIVES.':'डूम्सडे<br><em>आ रहा है।</em>','DAYS':'दिन','HOURS':'घंटे','MINUTES':'मिनट','SECONDS':'सेकंड','OFFICIAL FILM DETAILS':'आधिकारिक फ़िल्म जानकारी','MENU':'मेनू','HOME':'होम','THE STORY':'कहानी','DOCTOR DOOM':'डॉक्टर डूम','THE UNIVERSES':'ब्रह्मांड','THE CAST':'कलाकार','TRAILER':'ट्रेलर','COUNTDOWN':'उलटी गिनती'};
+const TR=[...document.querySelectorAll('.eyebrow,.hero-tag,.hero-copy,.btn,.hero-bottom span,.kicker,.heading,.story-copy p,.meta span,.image-caption,.doom-number,.doom-copy p,.section-note,.team-label small,.team-label h3,.team-label p,.date-sub,.countdown span,.menu-links a,.menu-note,.mlabel')];
+TR.forEach(e=>{e._h=e.innerHTML;e._k=e.innerHTML.replace(/<svg.*?<\/svg>/gs,'').replace(/<br\s*\/?>/g,' ').replace(/<[^>]+>/g,'').replace(/&nbsp;/g,' ').replace(/&amp;/g,'&').replace(/\s+/g,' ').trim()});
+function setLang(l){L=l;document.documentElement.lang=l;TR.forEach(e=>{const t=l==='hi'&&HI[e._k];if(!t){e.innerHTML=e._h;return}const sv=e._h.match(/<svg.*<\/svg>/s);e.innerHTML=t+(sv?' '+sv[0]:'')});document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));sUI();mc();try{localStorage.setItem('lang',l)}catch(e){}}
+document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.l)));
+function mc(){document.getElementById('menuCount').textContent=document.getElementById('days').textContent+(L==='hi'?' दिन बाक़ी':' DAYS TO DOOMSDAY')}
+setInterval(mc,1000);mc();try{const sv=localStorage.getItem('lang');if(sv==='hi')setLang('hi')}catch(e){}
+</script>
+</body>
+</html>
